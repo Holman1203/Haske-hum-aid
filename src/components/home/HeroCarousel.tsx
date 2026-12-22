@@ -120,12 +120,20 @@ export default function HeroCarousel() {
             />
           </div>
         ))}
-        {/* Deep purple gradient overlay for readability */}
+        {/* Light neutral scrim — just enough for text legibility, photo stays visible */}
         <div
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(100deg, rgba(46,27,71,.93) 0%, rgba(75,46,131,.8) 42%, rgba(75,46,131,.34) 100%)',
+            background: 'linear-gradient(100deg, rgba(20,14,28,.6) 0%, rgba(20,14,28,.28) 45%, rgba(20,14,28,.05) 100%)',
+            pointerEvents: 'none',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(to top, rgba(20,14,28,.35) 0%, transparent 35%)',
             pointerEvents: 'none',
           }}
         />
