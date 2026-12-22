@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Shield, Droplets, GraduationCap, Stethoscope, Sprout, Megaphone } from 'lucide-react';
 import RevealObserver from '@/components/ui/RevealObserver';
 
 const GRAIN = 'var(--grain)';
@@ -12,8 +13,9 @@ export const metadata: Metadata = {
 const programs = [
   {
     id: 'protection',
-    icon: '🛡️',
+    Icon: Shield,
     iconBg: '#F4EEFB',
+    iconColor: '#4B2E83',
     tag: 'Protection',
     title: 'Protection',
     long: 'We work to eradicate gender-based violence through prevention — sensitization, awareness-raising and community engagement — and through response: survivor-centered medical services, referrals, and case management that restore safety and dignity.',
@@ -21,8 +23,9 @@ const programs = [
   },
   {
     id: 'wash',
-    icon: '💧',
+    Icon: Droplets,
     iconBg: '#E7F3FB',
+    iconColor: '#1C6FA8',
     tag: 'WASH',
     title: 'Water, Sanitation & Hygiene',
     long: 'Clean water and dignified sanitation are lifelines. We deliver WASH services, hygiene promotion and infrastructure to internally displaced persons, returnees and the communities that host them.',
@@ -30,8 +33,9 @@ const programs = [
   },
   {
     id: 'education',
-    icon: '🎓',
+    Icon: GraduationCap,
     iconBg: '#FFF1E0',
+    iconColor: '#A8681C',
     tag: 'Education',
     title: 'Education in Emergencies',
     long: 'We create safe, protective learning spaces for out-of-school, Almajiri and displaced children — keeping a generation in school and restoring routine, hope and opportunity in the middle of crisis.',
@@ -39,8 +43,9 @@ const programs = [
   },
   {
     id: 'health',
-    icon: '🩺',
+    Icon: Stethoscope,
     iconBg: '#E7F3FB',
+    iconColor: '#1C6FA8',
     tag: 'Health',
     title: 'Health & Psychosocial Support',
     long: 'We deliver primary healthcare, medical outreach, mental-health and psychosocial care, and protection referral pathways for people affected by crisis — including nutrition support for mothers and children.',
@@ -48,8 +53,9 @@ const programs = [
   },
   {
     id: 'livelihoods',
-    icon: '🌱',
+    Icon: Sprout,
     iconBg: '#E9F6EE',
+    iconColor: '#257D34',
     tag: 'Livelihoods',
     title: 'Livelihoods & Resilience',
     long: 'We equip IDPs, returnees and host communities with skills, cash support and capacity-building that rebuild self-reliance — turning emergency relief into lasting economic resilience.',
@@ -57,8 +63,9 @@ const programs = [
   },
   {
     id: 'advocacy',
-    icon: '📣',
+    Icon: Megaphone,
     iconBg: '#F4EEFB',
+    iconColor: '#4B2E83',
     tag: 'Advocacy',
     title: 'Advocacy & Gender Equality',
     long: 'We campaign with stakeholders against systemic inequality and harmful practices — promoting the rights of women, girls, young people and persons with disabilities across Northern Nigeria.',
@@ -80,7 +87,7 @@ export default function WhatWeDoPage() {
 
       <section
         style={{
-          padding: 'clamp(48px,6vw,70px) clamp(18px,5vw,64px) clamp(40px,5vw,70px)',
+          padding: 'clamp(36px,4.5vw,52px) clamp(18px,5vw,64px) clamp(32px,4vw,48px)',
           background: 'linear-gradient(165deg,#2E1B47,#4B2E83)',
           color: '#fff',
           position: 'relative',
@@ -91,20 +98,20 @@ export default function WhatWeDoPage() {
         <div style={{ position: 'relative', maxWidth: 1000, margin: '0 auto' }}>
           <div
             style={{
-              fontSize: 13,
+              fontSize: 12,
               fontWeight: 700,
               letterSpacing: '.2em',
               textTransform: 'uppercase',
               color: '#FFCB6B',
-              marginBottom: 18,
+              marginBottom: 14,
             }}
           >
             What we do
           </div>
-          <h1 style={{ fontSize: 'clamp(38px,6vw,76px)', fontWeight: 800, letterSpacing: '-.035em', color: '#fff', maxWidth: '15ch' }}>
+          <h1 style={{ fontSize: 'clamp(28px,3.6vw,44px)', fontWeight: 800, letterSpacing: '-.03em', color: '#fff', maxWidth: '17ch' }}>
             From prevention to recovery — we walk the whole way.
           </h1>
-          <p style={{ fontSize: 'clamp(17px,1.6vw,21px)', color: 'rgba(255,255,255,.8)', maxWidth: 660, marginTop: 24 }}>
+          <p style={{ fontSize: 'clamp(15px,1.2vw,17px)', color: 'rgba(255,255,255,.8)', maxWidth: 620, marginTop: 18, lineHeight: 1.6 }}>
             Our programs combine immediate humanitarian relief with long-term resilience — so communities don&apos;t just
             survive crisis, they recover with dignity.
           </p>
@@ -112,8 +119,8 @@ export default function WhatWeDoPage() {
       </section>
 
       {/* Programs */}
-      <section style={{ padding: 'clamp(40px,5vw,80px) clamp(18px,5vw,64px)' }}>
-        <div style={{ maxWidth: 1080, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <section style={{ padding: 'clamp(32px,4vw,56px) clamp(18px,5vw,64px)' }}>
+        <div style={{ maxWidth: 1080, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 18 }}>
           {programs.map((p) => (
             <div
               key={p.title}
@@ -122,11 +129,11 @@ export default function WhatWeDoPage() {
               className="stack-m"
               style={{
                 display: 'flex',
-                gap: 'clamp(20px,3vw,44px)',
+                gap: 'clamp(18px,2.6vw,32px)',
                 alignItems: 'flex-start',
                 border: '1px solid rgba(28,22,38,.09)',
-                borderRadius: 22,
-                padding: 'clamp(24px,3vw,40px)',
+                borderRadius: 18,
+                padding: 'clamp(20px,2.6vw,32px)',
                 background: '#fff',
                 flexWrap: 'wrap',
                 scrollMarginTop: 90,
@@ -135,33 +142,32 @@ export default function WhatWeDoPage() {
               <div
                 style={{
                   flex: '0 0 auto',
-                  width: 72,
-                  height: 72,
-                  borderRadius: 18,
+                  width: 56,
+                  height: 56,
+                  borderRadius: 14,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontSize: 34,
                   background: p.iconBg,
                 }}
               >
-                {p.icon}
+                <p.Icon size={25} color={p.iconColor} strokeWidth={1.8} />
               </div>
               <div style={{ flex: '1 1 320px', minWidth: 240 }}>
                 <div
                   style={{
-                    fontSize: 12,
+                    fontSize: 11.5,
                     fontWeight: 700,
                     letterSpacing: '.16em',
                     textTransform: 'uppercase',
                     color: '#9966CC',
-                    marginBottom: 8,
+                    marginBottom: 6,
                   }}
                 >
                   {p.tag}
                 </div>
-                <h3 style={{ fontSize: 'clamp(24px,3vw,32px)', fontWeight: 800, marginBottom: 12 }}>{p.title}</h3>
-                <p style={{ fontSize: 16, color: '#4a4258', lineHeight: 1.6, marginBottom: 16 }}>{p.long}</p>
+                <h3 style={{ fontSize: 'clamp(19px,2.2vw,24px)', fontWeight: 800, marginBottom: 9 }}>{p.title}</h3>
+                <p style={{ fontSize: 14.5, color: '#4a4258', lineHeight: 1.6, marginBottom: 14 }}>{p.long}</p>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   {p.chips.map((c) => (
                     <span
@@ -186,10 +192,10 @@ export default function WhatWeDoPage() {
       </section>
 
       {/* Approach */}
-      <section style={{ padding: 'clamp(40px,5vw,80px) clamp(18px,5vw,64px)', background: '#fff' }}>
+      <section style={{ padding: 'clamp(32px,4vw,56px) clamp(18px,5vw,64px)', background: '#fff' }}>
         <div data-reveal style={{ maxWidth: 1080, margin: '0 auto' }}>
-          <h2 style={{ fontSize: 'clamp(28px,3.8vw,44px)', fontWeight: 800, marginBottom: 14 }}>Our approach</h2>
-          <p style={{ fontSize: 17, color: '#6b6478', maxWidth: 620, marginBottom: 40 }}>
+          <h2 style={{ fontSize: 'clamp(22px,2.6vw,30px)', fontWeight: 800, marginBottom: 12 }}>Our approach</h2>
+          <p style={{ fontSize: 15, color: '#6b6478', maxWidth: 620, marginBottom: 32 }}>
             A continuum of care that meets people where they are.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 0 }}>
