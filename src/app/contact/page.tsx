@@ -1,12 +1,13 @@
 'use client';
 
 import { useState } from 'react';
+import { Phone, Mail, MapPin, Calendar, CheckCircle2 } from 'lucide-react';
 
 const CONTACT_INFO = [
-  { icon: '📞', label: 'Phone', value: '+234 809 225 5840', href: 'tel:+2348092255840' },
-  { icon: '✉️', label: 'Email', value: 'hr@haskeinitiative.org', href: 'mailto:hr@haskeinitiative.org' },
-  { icon: '📍', label: 'Where we work', value: 'North-East & North-West Nigeria' },
-  { icon: '🗓️', label: 'Established', value: 'Registered NNGO · 2022' },
+  { Icon: Phone, label: 'Phone', value: '+234 809 225 5840', href: 'tel:+2348092255840' },
+  { Icon: Mail, label: 'Email', value: 'hr@haskeinitiative.org', href: 'mailto:hr@haskeinitiative.org' },
+  { Icon: MapPin, label: 'Where we work', value: 'North-East & North-West Nigeria' },
+  { Icon: Calendar, label: 'Established', value: 'Registered NNGO · 2022' },
 ];
 
 export default function ContactPage() {
@@ -55,7 +56,7 @@ export default function ContactPage() {
 
   return (
     <main id="main-content">
-      <section style={{ padding: 'clamp(48px,6vw,64px) clamp(18px,5vw,64px) clamp(60px,7vw,100px)' }}>
+      <section style={{ padding: 'clamp(36px,4.5vw,52px) clamp(18px,5vw,64px) clamp(44px,5vw,72px)' }}>
         <div
           className="stack-m"
           style={{ maxWidth: 1080, margin: '0 auto', display: 'flex', gap: 'clamp(32px,5vw,72px)', flexWrap: 'wrap' }}
@@ -63,38 +64,37 @@ export default function ContactPage() {
           <div style={{ flex: '1 1 320px', minWidth: 280 }}>
             <div
               style={{
-                fontSize: 13,
+                fontSize: 12,
                 fontWeight: 700,
                 letterSpacing: '.2em',
                 textTransform: 'uppercase',
                 color: '#9966CC',
-                marginBottom: 16,
+                marginBottom: 12,
               }}
             >
               Contact
             </div>
-            <h1 style={{ fontSize: 'clamp(36px,5vw,60px)', fontWeight: 800, letterSpacing: '-.035em', maxWidth: '13ch' }}>
+            <h1 style={{ fontSize: 'clamp(26px,3.6vw,42px)', fontWeight: 800, letterSpacing: '-.03em', maxWidth: '14ch' }}>
               Let&apos;s bring light together.
             </h1>
-            <p style={{ fontSize: 17, color: '#4a4258', marginTop: 20, maxWidth: 420 }}>
+            <p style={{ fontSize: 15, color: '#4a4258', marginTop: 16, maxWidth: 420 }}>
               Whether you want to partner, volunteer, or learn more about our work — we&apos;d love to hear from you.
             </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 34 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 28 }}>
               {CONTACT_INFO.map((c) => (
                 <div key={c.label} style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
                   <div
                     style={{
-                      width: 46,
-                      height: 46,
-                      borderRadius: 13,
+                      width: 42,
+                      height: 42,
+                      borderRadius: 12,
                       background: '#F4EEFB',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      fontSize: 21,
                     }}
                   >
-                    {c.icon}
+                    <c.Icon size={19} color="#4B2E83" strokeWidth={1.8} />
                   </div>
                   <div>
                     <div
@@ -158,19 +158,18 @@ export default function ContactPage() {
                 <div style={{ textAlign: 'center', padding: '30px 0' }}>
                   <div
                     style={{
-                      width: 74,
-                      height: 74,
+                      width: 64,
+                      height: 64,
                       borderRadius: '50%',
                       background: 'linear-gradient(135deg,#9966CC,#F5A623)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      fontSize: 34,
                       margin: '0 auto 20px',
                       animation: 'popin .5s cubic-bezier(.2,1.4,.5,1)',
                     }}
                   >
-                    ✓
+                    <CheckCircle2 size={30} color="#fff" strokeWidth={1.8} />
                   </div>
                   <h3 style={{ fontSize: 24, fontWeight: 800, marginBottom: 10 }}>Message sent!</h3>
                   <p style={{ fontSize: 15, color: '#6b6478', maxWidth: 300, margin: '0 auto 24px' }}>

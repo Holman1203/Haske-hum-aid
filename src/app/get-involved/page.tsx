@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { Droplets, ShieldCheck, Tent, UserRound, Handshake, Sparkles, Lock, Heart, Check } from 'lucide-react';
 import RevealObserver from '@/components/ui/RevealObserver';
 
 const GRAIN = 'var(--grain)';
@@ -102,14 +103,14 @@ export default function GetInvolvedPage() {
   };
 
   const giftFacts = [
-    { icon: '💧', amt: cur === 'NGN' ? '₦5,000' : '$10', txt: 'Clean water for a family for weeks' },
-    { icon: '🛡️', amt: cur === 'NGN' ? '₦15,000' : '$25', txt: 'A survivor’s first counseling session' },
-    { icon: '🏕️', amt: cur === 'NGN' ? '₦50,000' : '$100', txt: 'Emergency relief kit for a household' },
+    { Icon: Droplets, amt: cur === 'NGN' ? '₦5,000' : '$10', txt: 'Clean water for a family for weeks' },
+    { Icon: ShieldCheck, amt: cur === 'NGN' ? '₦15,000' : '$25', txt: 'A survivor’s first counseling session' },
+    { Icon: Tent, amt: cur === 'NGN' ? '₦50,000' : '$100', txt: 'Emergency relief kit for a household' },
   ];
 
   const otherWays = [
-    { id: 'careers', icon: '🙋', title: 'Careers & Volunteering', desc: 'Build your career with us or lend your time and skills to programs in the field or remotely.', cta: 'Join the team' },
-    { id: 'partnership', icon: '🤝', title: 'Partnership', desc: 'Foundations, agencies and businesses — let’s scale impact together.', cta: 'Start a conversation' },
+    { id: 'careers', Icon: UserRound, title: 'Careers & Volunteering', desc: 'Build your career with us or lend your time and skills to programs in the field or remotely.', cta: 'Join the team' },
+    { id: 'partnership', Icon: Handshake, title: 'Partnership', desc: 'Foundations, agencies and businesses — let’s scale impact together.', cta: 'Start a conversation' },
   ];
 
   const segBtn = (active: boolean): React.CSSProperties => ({
@@ -156,20 +157,20 @@ export default function GetInvolvedPage() {
     <main id="main-content">
       <RevealObserver />
 
-      <section style={{ padding: 'clamp(48px,6vw,64px) clamp(18px,5vw,64px) clamp(32px,4vw,56px)', textAlign: 'center' }}>
+      <section style={{ padding: 'clamp(36px,4.5vw,48px) clamp(18px,5vw,64px) clamp(24px,3vw,40px)', textAlign: 'center' }}>
         <div
           style={{
-            fontSize: 13,
+            fontSize: 12,
             fontWeight: 700,
             letterSpacing: '.2em',
             textTransform: 'uppercase',
             color: '#9966CC',
-            marginBottom: 16,
+            marginBottom: 12,
           }}
         >
           Get involved
         </div>
-        <h1 style={{ fontSize: 'clamp(36px,5.5vw,68px)', fontWeight: 800, letterSpacing: '-.035em', maxWidth: '16ch', margin: '0 auto' }}>
+        <h1 style={{ fontSize: 'clamp(26px,3.6vw,42px)', fontWeight: 800, letterSpacing: '-.03em', maxWidth: '18ch', margin: '0 auto' }}>
           Be the reason a family finds light.
         </h1>
       </section>
@@ -208,7 +209,9 @@ export default function GetInvolvedPage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
                   {giftFacts.map((g) => (
                     <div key={g.txt} style={{ display: 'flex', gap: 13, alignItems: 'flex-start' }}>
-                      <div style={{ flex: '0 0 auto', fontSize: 22 }}>{g.icon}</div>
+                      <div style={{ flex: '0 0 auto', paddingTop: 2 }}>
+                        <g.Icon size={19} color="rgba(255,255,255,.85)" strokeWidth={1.8} />
+                      </div>
                       <div>
                         <div style={{ fontWeight: 700, fontSize: 15 }}>{g.amt}</div>
                         <div style={{ fontSize: 13.5, color: 'rgba(255,255,255,.78)' }}>{g.txt}</div>
@@ -311,7 +314,7 @@ export default function GetInvolvedPage() {
                       margin: '14px 0 22px',
                     }}
                   >
-                    <span style={{ fontSize: 20 }}>✨</span>
+                    <Sparkles size={17} color="#B9810F" strokeWidth={1.8} style={{ flexShrink: 0 }} />
                     <span style={{ fontSize: 14, color: '#7a5a10', fontWeight: 600 }}>{impact()}</span>
                   </div>
                   <button
@@ -379,7 +382,7 @@ export default function GetInvolvedPage() {
                           }}
                         >
                           <span>{d.label}</span>
-                          <span style={{ fontSize: 15 }}>{sel ? '✓' : ''}</span>
+                          {sel && <Check size={16} color="#4B2E83" strokeWidth={2.4} />}
                         </button>
                       );
                     })}
@@ -443,10 +446,10 @@ export default function GetInvolvedPage() {
                       boxShadow: '0 14px 30px -12px rgba(153,102,204,.7)',
                     }}
                   >
-                    Give {totalDisplay} ♥
+                    Give {totalDisplay} <Heart size={15} fill="#fff" color="#fff" style={{ display: 'inline', verticalAlign: -2, marginLeft: 2 }} />
                   </button>
-                  <p style={{ textAlign: 'center', fontSize: 12.5, color: '#9b94a8', marginTop: 14 }}>
-                    🔒 Demo prototype — no real payment is processed.
+                  <p style={{ textAlign: 'center', fontSize: 12.5, color: '#9b94a8', marginTop: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                    <Lock size={12} strokeWidth={2} /> Demo prototype — no real payment is processed.
                   </p>
                 </>
               )}
@@ -456,23 +459,22 @@ export default function GetInvolvedPage() {
                 <div style={{ textAlign: 'center', padding: '20px 0' }}>
                   <div
                     style={{
-                      width: 84,
-                      height: 84,
+                      width: 72,
+                      height: 72,
                       borderRadius: '50%',
                       background: 'linear-gradient(135deg,#9966CC,#F5A623)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      fontSize: 40,
                       margin: '0 auto 24px',
                       animation: 'popin .5s cubic-bezier(.2,1.4,.5,1)',
                     }}
                   >
-                    💜
+                    <Heart size={32} fill="#fff" color="#fff" strokeWidth={0} />
                   </div>
                   <h3 style={{ fontSize: 28, fontWeight: 800, marginBottom: 12 }}>Thank you, {thankName}!</h3>
                   <p style={{ fontSize: 16, color: '#6b6478', maxWidth: 360, margin: '0 auto 8px' }}>
-                    Your {totalDisplay} {freqWord} gift is already becoming light for a family in need.
+                    Your {totalDisplay} gift is already becoming light for a family in need.
                   </p>
                   <p style={{ fontSize: 14, color: '#9b94a8', marginBottom: 28 }}>A receipt is on its way to {email}.</p>
                   <button
@@ -505,7 +507,20 @@ export default function GetInvolvedPage() {
               className="lift"
               style={{ border: '1px solid rgba(28,22,38,.09)', borderRadius: 20, padding: 28, background: '#fff', scrollMarginTop: 90 }}
             >
-              <div style={{ fontSize: 30, marginBottom: 14 }}>{o.icon}</div>
+              <div
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 12,
+                  background: '#F4EEFB',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: 14,
+                }}
+              >
+                <o.Icon size={21} color="#4B2E83" strokeWidth={1.8} />
+              </div>
               <h4 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>{o.title}</h4>
               <p style={{ fontSize: 14.5, color: '#6b6478', lineHeight: 1.55, marginBottom: 14 }}>{o.desc}</p>
               <Link href="/contact" className="ulink" style={{ fontWeight: 700, fontSize: 14.5, color: '#9966CC' }}>
